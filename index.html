@@ -3,86 +3,115 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Nomikai Night | Home</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Asimovian&display=swap" rel="stylesheet">
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         .title {
             font-family: 'Asimovian', sans-serif;
-            font-size: 10rem;
+            font-size: clamp(3.5rem, 6vw, 10rem);
+            line-height: 0.95;
             color: #BF4342;
-            padding: 0;
+            padding: 1rem clamp(1rem, 1vw, 4rem);
             margin: 0;
+            justify-self: center;
+            text-decoration: none;
         }
+
         .subtitle {
             font-family: 'Asimovian', sans-serif;
-            font-size: 7rem;
+            font-size: clamp(3rem, 8vw, 7rem);
+            line-height: 1;
             color: #BF4342;
             padding: 0;
             margin: 0;
-            margin-bottom: 20rem;
         }
+
         .navbar {
             background-color: white;
             font-family: sans-serif;
             font-size: 1rem;
-            display: flex;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
             min-height: 2.75rem;
-            flex-direction: row;
             align-items: center;
-            padding: 0;
-            justify-content: flex-start;
+            padding: 0 clamp(1rem, 5vw, 4rem);
+        }
+
+        .navlinks {
+            display: flex;
             gap: 2rem;
         }
-        .navtext{
+
+        .navtext {
             color: black;
             text-decoration: none;
             display: inline-block;
         }
+
         body {
             background-color: #A78A7F;
             margin: 0;
-            padding: 0;
         }
 
         .section {
-            width: 100vw;
-            height: 80vh;
-            display: flex;
+            width: 100%;
+            min-height: 80vh;
+            display: grid;
+            grid-template-columns: minmax(0, 0.8fr) repeat(2, minmax(0, 1fr));
+            gap: clamp(1rem, 3vw, 2.5rem);
+            padding: clamp(1.5rem, 5vw, 4rem);
             background-color: #E7D7C1;
             align-items: center;
         }
-        .tsukune {
-            width: 25vw;
-            height: 70vh;
-            object-fit: cover;
-            overflow: hidden;
-            margin-left: 5vw;
-            border-radius: 20px;
-        }
+
+        .tsukune,
         .chickenyaki {
-            width: 25vw;
-            height: 70vh;
+            width: 100%;
+            height: clamp(18rem, 65vh, 42rem);
             object-fit: cover;
-            overflow: hidden;
-            margin-left: 2vw;
             border-radius: 20px;
         }
+
+        @media (max-width: 700px) {
+            .section {
+                grid-template-columns: minmax(0, 1fr);
+                min-height: 0;
+                padding: 2rem 1rem;
+                gap: 1.5rem;
+            }
+
+            .tsukune,
+            .chickenyaki {
+                height: auto;
+                aspect-ratio: 4 / 3;
+            }
+        }
+
     </style>
 </head>
 <body>
     <div class="navbar">
-        <a href="#" class="Home navtext">Home</a>
-        <a href="#" class="menu navtext">Menu</a>
+        <nav class="navlinks">
+            <a href="index.html" class="Home navtext">Home</a>
+            <a href="menu.html" class="menu navtext">Menu</a>
+            <a href="about.html" class="about navtext">Our Story</a>
+        </nav>
+        <a href="index.html" class="title">Nomikai Night</a>
     </div>
-    <h1 class="title">Nomikai <br> Night</h1>
-    <div class="section">
+        <div class="section">
         <h1 class="subtitle">Menu</h1>
         <img src="https://iheartumami.com/wp-content/uploads/2020/06/Tsukune-Keto-recipe-I-Heart-Umami-3.jpg" alt="Tsukune" class="tsukune">
         <img src="https://www.haisleyrecipes.com/wp-content/uploads/2026/02/spsolv1n2f0lgowthxfi.webp" alt="Chicken Yaki" class="chickenyaki">
     </div>
-    
+    <footer>
+        <p style="text-align: center; font-family: sans-serif; font-size: 0.9rem; color: #BF4342; padding: 1rem;">&copy; 2026 Nomikai Night. All rights reserved.</p>
+    </footer>
 </body>
 </html>
