@@ -2,17 +2,6 @@
             box-sizing: border-box;
         }
 
-        .title {
-            font-family: 'Asimovian', sans-serif;
-            font-size: clamp(3.5rem, 6vw, 10rem);
-            line-height: 0.95;
-            color: #BF4342;
-            padding: 1rem clamp(1rem, 1vw, 4rem);
-            margin: 0;
-            justify-self: center;
-            text-decoration: none;
-        }
-
         .subtitle {
             font-family: 'Asimovian', sans-serif;
             font-size: clamp(3rem, 8vw, 7rem);
@@ -22,15 +11,40 @@
             margin: 0;
         }
 
+        .title {
+            justify-self: center;
+            color: #BF4342;
+            font-family: 'Asimovian', sans-serif;
+            font-size: clamp(3.5rem, 6vw, 10rem);
+            line-height: 1;
+            margin: 0;
+            padding: 0;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
         .navbar {
             background-color: white;
             font-family: sans-serif;
-            font-size: 1rem;
+            /* font-size: 1rem; */
             display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            min-height: 2.75rem;
+            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+            min-height: 10rem;
             align-items: center;
             padding: 0 clamp(1rem, 5vw, 4rem);
+        }
+
+        .nav-logo-link {
+            display: flex;
+            align-items: center;
+            justify-self: end;
+        }
+
+        .nav-logo {
+            display: block;
+            width: clamp(3.5rem, 6vw, 10rem);
+            aspect-ratio: 1;
+            object-fit: contain;
         }
 
         .navlinks {
@@ -42,6 +56,16 @@
             color: black;
             text-decoration: none;
             display: inline-block;
+        }
+
+        @media (max-width: 700px) {
+            .navlinks {
+                gap: clamp(0.25rem, 1.5vw, 0.75rem);
+            }
+
+            /* .navtext {
+                font-size: clamp(0.75rem, 3vw, 1rem);
+            } */
         }
 
         body {
@@ -58,10 +82,10 @@
             padding: clamp(1.5rem, 5vw, 4rem);
             background-color: #E7D7C1;
             align-items: center;
+            border-radius: 1rem;
         }
 
-        .tsukune,
-        .chickenyaki {
+        .indexmenuimg {
             width: 100%;
             height: clamp(18rem, 65vh, 42rem);
             object-fit: cover;
@@ -76,8 +100,7 @@
                 gap: 1.5rem;
             }
 
-            .tsukune,
-            .chickenyaki {
+            .indexmenuimg {
                 height: auto;
                 aspect-ratio: 4 / 3;
             }
@@ -91,7 +114,7 @@
         }
         .menubox {
             width: 100%;
-            height: 80vh;
+            height: 25vh;
             margin: 0 auto;
             padding: 2rem clamp(1rem, 5vw, 4rem);
             background-color: #F5E9E2;
@@ -127,6 +150,15 @@
             width: 100%;
             border-radius: 1rem;
             object-fit: cover;
+            animation: abimg-fade-in 3s ease-out both;
+        }
+        @keyframes abimg-fade-in {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
         }
         .intro {
             width: 100%;
@@ -136,7 +168,111 @@
             background-color: #F5E9E2;
             border-radius: 1rem;
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
             gap: clamp(1rem, 3vw, 2.5rem);
             align-items: center;
+            overflow: hidden;
+        }
+        .intro-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .introimg {
+            width: 100%;
+            height: 100%;
+            border-radius: 1rem;
+            object-fit: cover;
+            animation: introimg-fade-in 3s ease-out both;
+        }
+        @keyframes introimg-fade-in {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        .introtext {
+            font-family: sans-serif;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: black;
+            width: 100%;
+            text-align: justify;
+        }
+        @media (max-width: 700px) {
+            .intro {
+                height: auto;
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .introimg {
+                height: auto;
+                aspect-ratio: 4 / 3;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .introimg {
+                animation: none;
+            }
+        }
+        .menuitems {
+            width: 100%;
+            height: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            padding: 2rem clamp(1rem, 5vw, 4rem);
+            background-color: #F5E9E2;
+            justify-items: center;
+            align-items: center;
+        }
+        .menuitems > .subtitle {
+            grid-column: 1 / -1;
+            text-align: center;
+        }
+        .menutext {
+            font-family: sans-serif;
+            font-size: 20px;
+            line-height: 1.5;
+            color: black;
+            width: 100%;
+            text-align: justify;
+        }
+        .infobox {
+            width: 100%;
+            min-height: 30vh;
+            background-color: #F5E9E2;
+            padding: 2rem clamp(1rem, 5vw, 4rem);
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+            justify-content: space-between;
+            align-items: start;
+            margin: 1rem auto;
+        }
+        .info-section {
+            min-width: 0;
+        }
+        .hourstext {
+            font-family: sans-serif;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: black;
+        }
+        @media (max-width: 700px) {
+            .infobox {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+        .locationstext {
+            font-family: sans-serif;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: black;
+        }
+        .subtitle a {
+            text-decoration: none;
+            color: inherit;
         }
