@@ -128,11 +128,15 @@
             border-radius: 1rem;
             object-fit: cover;
         }
-        /* .abimgsection {
-            width: 50vw;
+        .intro {
+            width: 100%;
             height: 80vh;
-            margin: 0;
-            right: 50%;
+            margin: 1rem auto;
             padding: 2rem clamp(1rem, 5vw, 4rem);
-            background-color: #F5E9E
-        } */
+            background-color: #F5E9E2;
+            border-radius: 1rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(1rem, 3vw, 2.5rem);
+            align-items: center;
+        }
